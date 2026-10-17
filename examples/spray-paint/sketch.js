@@ -15,6 +15,8 @@ let lastSave = 0;
 
 let chosenColor;
 
+const OSC = Bridge.OSC.begin(4242);
+
 function setup() {
   rectMode(CENTER);
   frameRate(120);
@@ -37,8 +39,8 @@ function setup() {
   paintBuffer = createGraphics(windowWidth, windowHeight);
   paintBuffer.strokeWeight(5);
   paintBuffer.stroke(255, 255, 255, 20);
-  OSC.route("/compass", (vals) => compass = vals[0]);
-  OSC.route("/touch02", (y) => {
+  OSC.route("/ZIGSIM/*/compass", (vals) => compass = vals[0]);
+  OSC.route("/ZIGSIM/*/touch02", (y) => {
     if (y[0] > 0.75) {
       chosenColor = colorButtons.find(button => button.isHovered());
       if (chosenColor) paintBuffer.stroke(...chosenColor.color, 30);
@@ -51,13 +53,13 @@ function setup() {
     }
     else touch = millis();
   });
-  OSC.route("/touchradius0", (vals) => {
+  OSC.route("/ZIGSIM/*/touchradius0", (vals) => {
     const newRadius = Math.pow(vals[0] * .5, 1.2);
     radius = (radius ?? newRadius) * .90 + newRadius * .1;
     paintBuffer.strokeWeight(radius);
   });
-  OSC.route("/gravity", (vals) => angle = vals[1]);
-  OSC.route("/accel", (vals) => {
+  OSC.route("/ZIGSIM/*/gravity", (vals) => angle = vals[1]);
+  OSC.route("/ZIGSIM/*/accel", (vals) => {
     const shake = Math.abs(vals[0]/3 + vals[1]/3 + vals[2]/3);
     if (shake > .8) paintBuffer.background(0, 0, 0, 15);
   });
