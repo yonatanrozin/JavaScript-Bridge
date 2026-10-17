@@ -5,9 +5,11 @@ let road;
 let car_x;
 let steering = 0;
 
+const OSC = Bridge.OSC.begin(4242);
+
 function setup() {
-  OSC.route("/gyro", (vals) => steering = vals[2]);
-  OSC.route("/gravity", (vals) => {
+  OSC.route("/ZIGSIM/*/gyro", (vals) => steering = vals[2]);
+  OSC.route("/ZIGSIM/*/gravity", (vals) => {
     speed = map(vals[0], -1, 0, .2, 1.5);
     car_x = map(vals[1], -1, 1, width, 0);
   })
