@@ -15,12 +15,14 @@ let nextFruit = 180;
 
 let speed = 0;
 
+const OSC = Bridge.OSC.begin(4242);
+
 function setup() {
   createCanvas(windowWidth, windowHeight);
   background(0);
-  OSC.route("/compass", (vals) => compass = vals[0]);
-  OSC.route("/touch*", () => compassOffset = compass);
-  OSC.route("/gravity", (vals) => angle = vals[1]);
+  OSC.route("/ZIGSIM/*/compass", (vals) => compass = vals[0]);
+  OSC.route("/ZIGSIM/*/touch*", () => compassOffset = compass);
+  OSC.route("/ZIGSIM/*/gravity", (vals) => angle = vals[1]);
   rectMode(CORNERS);
 }
 
